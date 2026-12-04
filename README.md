@@ -119,7 +119,7 @@ The model produces a ranked list of upcoming bookings by cancellation risk. It s
 ## What I'd Do Next
 
 - **Chronological validation:** train on earlier arrival dates and test on the latest, a stricter and more realistic check.
-- **Threshold tuning:** use `predict_proba` and `precision_recall_curve` to choose a decision threshold from real false-alarm and missed-cancellation costs.
+- **Choose a decision threshold from real costs:** the latest submission of the Kaggle notebook (v2) shows how precision and recall trade off as the cutoff moves from 0.3 to 0.7. The       remaining step is to pick a cutoff using a hotel's actual cost of a false alarm versus a missed cancellation, validated on data the choice did not touch.
 - **Recall-weighted scoring:** try `fbeta_score` with `beta=2` instead of plain F1.
 - **Permutation importance:** measure how much the score drops when each column is shuffled, to check the heavy reliance on `deposit_type`.
 - **A finer tuning pass** around the winning XGBoost region (depth, learning rate and trees together).
